@@ -20,6 +20,7 @@ export function startServer(routes: NonNullable<Parameters<typeof serve>[0]["rou
       const serveOptions = {
         port,
         routes,
+        idleTimeout: 120,
       };
 
       if (development) {

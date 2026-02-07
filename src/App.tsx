@@ -13,6 +13,12 @@ export function App() {
   const [totalItems, setTotalItems] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const normalizeTitle = (value: string) =>
+    value
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -42,7 +48,14 @@ export function App() {
 
         const data = (await res.json()) as MindfuckResponse;
         if (!cancelled) {
-          setItems(data.items);
+          const uniquePageItems = data.items.filter((item, index, list) => {
+            const titleKey = normalizeTitle(item.title);
+            if (!titleKey) return true;
+            return (
+              list.findIndex((candidate) => normalizeTitle(candidate.title) === titleKey) === index
+            );
+          });
+          setItems(uniquePageItems);
           setTotalPages(data.totalPages ?? TOTAL_PAGES);
           setTotalItems(data.totalItems ?? data.items.length);
         }
@@ -71,6 +84,9 @@ export function App() {
   const displayItems: Array<MindfuckItem | null> = loading
     ? Array.from({ length: PAGE_SIZE }, () => null)
     : items;
+  const effectiveTotalItems = totalItems || TOTAL_PAGES * PAGE_SIZE;
+  const pageStart = loading ? 0 : (page - 1) * PAGE_SIZE + (items.length > 0 ? 1 : 0);
+  const pageEnd = loading ? 0 : Math.min(page * PAGE_SIZE, effectiveTotalItems);
 
   return (
     <main className="min-h-screen px-6 py-10 lg:px-12">
@@ -83,8 +99,9 @@ export function App() {
             <h1 className="title-font text-5xl text-white sm:text-6xl">Mindfuck Vault</h1>
           </div>
           <div className="rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm text-white/70">
-            Showing {Math.min(PAGE_SIZE, items.length)} of {totalItems || TOTAL_PAGES * PAGE_SIZE}{" "}
-            titles
+            {loading
+              ? `Showing ${PAGE_SIZE} of ${effectiveTotalItems} titles`
+              : `Showing ${pageStart}-${pageEnd} of ${effectiveTotalItems} titles`}
           </div>
         </div>
         <p className="max-w-2xl text-sm text-white/60">

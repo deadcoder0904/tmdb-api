@@ -1,3 +1,13 @@
+import {
+  getTmdbTitle,
+  isUniqueTitle,
+  normalizeMovieTitle,
+  parseMindfuckSeeds,
+  pickTopSeedMatch,
+  type MindfuckSeed,
+  type TmdbMovieResult,
+} from "./mindfuck-logic";
+
 const TMDB_BASE_URL = "https://api.themoviedb.org/3";
 const TMDB_RATE_LIMIT_WINDOW_MS = 1000;
 const TMDB_RATE_LIMIT_MAX_REQUESTS = 40;
@@ -25,27 +35,29 @@ export type MindfuckItem = {
   genreIds: number[];
 };
 
-type TmdbMovieResult = {
-  id: number;
-  title?: string;
-  original_title?: string;
+type TmdbMovieApiResult = TmdbMovieResult & {
   overview?: string;
-  release_date?: string;
   poster_path?: string | null;
   backdrop_path?: string | null;
-  vote_average?: number;
-  vote_count?: number;
-  genre_ids?: number[];
 };
 
 const tmdbLimiter = {
   timestamps: [] as number[],
-  queue: Promise.resolve(),
 };
 
-const mindfuckSeeds = (await Bun.file(
+const rawMindfuckSeeds = (await Bun.file(
   new URL("../mindfuck-seeds.json", import.meta.url),
-).json()) as string[];
+).json()) as Array<
+  | string
+  | {
+      name?: string;
+      rating?: number;
+      year?: number;
+      genre?: string;
+    }
+>;
+
+const mindfuckSeeds: MindfuckSeed[] = parseMindfuckSeeds(rawMindfuckSeeds);
 
 const mindfuckCache = new Map<string, { items: MindfuckItem[]; fetchedAt: number }>();
 
@@ -70,17 +82,31 @@ async function waitForTmdbSlot() {
 }
 
 async function withTmdbRateLimit<T>(fn: () => Promise<T>): Promise<T> {
-  const run = tmdbLimiter.queue.then(async () => {
-    await waitForTmdbSlot();
-    return fn();
-  });
+  await waitForTmdbSlot();
+  return fn();
+}
 
-  tmdbLimiter.queue = run.then(
-    () => undefined,
-    () => undefined,
+async function mapWithConcurrency<T, R>(
+  values: T[],
+  concurrency: number,
+  mapper: (value: T, index: number) => Promise<R>,
+) {
+  const workers = Math.max(1, Math.min(concurrency, values.length));
+  const results: R[] = [];
+  let cursor = 0;
+
+  await Promise.all(
+    Array.from({ length: workers }, async () => {
+      while (true) {
+        const index = cursor;
+        cursor += 1;
+        if (index >= values.length) break;
+        results[index] = await mapper(values[index]!, index);
+      }
+    }),
   );
 
-  return run;
+  return results;
 }
 
 export function getTmdbAuth(): TmdbAuth | null {
@@ -126,49 +152,65 @@ export async function fetchTmdb(url: URL, headers: HeadersInit) {
 
 async function fetchMindfuckItems(language: string, auth: TmdbAuth) {
   const items: MindfuckItem[] = [];
-  const seen = new Set<number>();
+  const seenIds = new Set<number>();
+  const seenTitles = new Set<string>();
   const headers: Record<string, string> = {
     accept: "application/json",
     ...auth.headers,
   };
 
-  const addResults = (results: TmdbMovieResult[]) => {
+  const addItem = (result: TmdbMovieApiResult) => {
+    if (items.length >= MIND_FUCK_TARGET_ITEMS) return false;
+    if (!result || typeof result.id !== "number") return false;
+    if (!result.poster_path && !result.backdrop_path) return false;
+    if (seenIds.has(result.id)) return false;
+    if (!isUniqueTitle(result, seenTitles)) return false;
+
+    const title = getTmdbTitle(result);
+    const titleKey = normalizeMovieTitle(title);
+
+    seenIds.add(result.id);
+    seenTitles.add(titleKey);
+    items.push({
+      id: result.id,
+      title,
+      overview: result.overview ?? "",
+      year: result.release_date ? result.release_date.slice(0, 4) : null,
+      posterPath: result.poster_path ?? null,
+      backdropPath: result.backdrop_path ?? null,
+      voteAverage: result.vote_average ?? 0,
+      voteCount: result.vote_count ?? 0,
+      genreIds: result.genre_ids ?? [],
+    });
+    return true;
+  };
+
+  const addResults = (results: TmdbMovieApiResult[]) => {
     for (const result of results) {
       if (items.length >= MIND_FUCK_TARGET_ITEMS) break;
-      if (!result || typeof result.id !== "number") continue;
-      if (seen.has(result.id)) continue;
-      if (!result.poster_path && !result.backdrop_path) continue;
-
-      seen.add(result.id);
-      items.push({
-        id: result.id,
-        title: result.title ?? result.original_title ?? "Untitled",
-        overview: result.overview ?? "",
-        year: result.release_date ? result.release_date.slice(0, 4) : null,
-        posterPath: result.poster_path ?? null,
-        backdropPath: result.backdrop_path ?? null,
-        voteAverage: result.vote_average ?? 0,
-        voteCount: result.vote_count ?? 0,
-        genreIds: result.genre_ids ?? [],
-      });
+      addItem(result);
     }
   };
 
-  for (const term of mindfuckSeeds) {
-    if (items.length >= MIND_FUCK_TARGET_ITEMS) break;
-
+  const topSeedMatches = await mapWithConcurrency(mindfuckSeeds, 8, async (seed) => {
     const url = new URL(`${TMDB_BASE_URL}/search/movie`);
-    url.searchParams.set("query", term);
+    url.searchParams.set("query", seed.name);
     url.searchParams.set("include_adult", "false");
     url.searchParams.set("page", "1");
     url.searchParams.set("language", language);
     if (auth.apiKey) url.searchParams.set("api_key", auth.apiKey);
 
     const response = await fetchTmdb(url, headers);
-    if (!response.ok) continue;
+    if (!response.ok) return null;
 
-    const data = (await response.json()) as { results?: TmdbMovieResult[] };
-    addResults(data.results ?? []);
+    const data = (await response.json()) as { results?: TmdbMovieApiResult[] };
+    const results = data.results ?? [];
+    return pickTopSeedMatch(seed, results) ?? null;
+  });
+
+  for (const topMatch of topSeedMatches) {
+    if (items.length >= MIND_FUCK_TARGET_ITEMS) break;
+    if (topMatch) addItem(topMatch);
   }
 
   if (items.length < MIND_FUCK_TARGET_ITEMS) {
@@ -181,7 +223,7 @@ async function fetchMindfuckItems(language: string, auth: TmdbAuth) {
 
       const response = await fetchTmdb(url, headers);
       if (response.ok) {
-        const data = (await response.json()) as { results?: TmdbMovieResult[] };
+        const data = (await response.json()) as { results?: TmdbMovieApiResult[] };
         addResults(data.results ?? []);
       }
 

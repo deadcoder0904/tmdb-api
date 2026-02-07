@@ -6,10 +6,19 @@
  */
 
 import { createRoot } from "react-dom/client";
+import type { Root } from "react-dom/client";
 import { App } from "./App";
 
+declare global {
+  var __APP_ROOT__: Root | undefined;
+}
+
 function start() {
-  const root = createRoot(document.getElementById("root")!);
+  const container = document.getElementById("root");
+  if (!container) return;
+
+  const root = globalThis.__APP_ROOT__ ?? createRoot(container);
+  globalThis.__APP_ROOT__ = root;
   root.render(<App />);
 }
 

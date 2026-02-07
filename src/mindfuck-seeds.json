@@ -1,30 +1,442 @@
 [
-  "Inception",
-  "Memento",
-  "Donnie Darko",
-  "Mulholland Drive",
-  "Primer",
-  "Coherence",
-  "Triangle",
-  "Predestination",
-  "The Prestige",
-  "Shutter Island",
-  "Black Swan",
-  "The Sixth Sense",
-  "Fight Club",
-  "The Machinist",
-  "Eternal Sunshine of the Spotless Mind",
-  "The Butterfly Effect",
-  "Mr. Nobody",
-  "Cloud Atlas",
-  "Oldboy",
-  "The Game",
-  "Moon",
-  "Annihilation",
-  "Timecrimes",
-  "Enemy",
-  "Jacob's Ladder",
-  "Perfect Blue",
-  "Pi",
-  "The Lighthouse"
+  { "name": "Coherence", "rating": 7.2, "year": 2013, "genre": "Thriller" },
+  { "name": "Oldboy", "rating": 8.3, "year": 2003, "genre": "Action/Mystery" },
+  {
+    "name": "Predestination",
+    "rating": 7.5,
+    "year": 2014,
+    "genre": "Science Fiction"
+  },
+  { "name": "Triangle", "rating": 6.9, "year": 2009, "genre": "Thriller" },
+  {
+    "name": "Kaun",
+    "rating": 7.8,
+    "year": 1999,
+    "genre": "Psychological Thriller"
+  },
+  { "name": "Primer", "rating": 6.9, "year": 2004, "genre": "Science Fiction" },
+  {
+    "name": "Timecrimes",
+    "rating": 7.1,
+    "year": 2007,
+    "genre": "Science Fiction"
+  },
+  { "name": "Memento", "rating": 8.4, "year": 2000, "genre": "Thriller" },
+  {
+    "name": "Incendies",
+    "rating": 8.3,
+    "year": 2010,
+    "genre": "Drama/Mystery"
+  },
+  {
+    "name": "Mulholland Drive",
+    "rating": 7.9,
+    "year": 2001,
+    "genre": "Mystery"
+  },
+  {
+    "name": "No Smoking",
+    "rating": 7.1,
+    "year": 2007,
+    "genre": "Mystery/Thriller"
+  },
+  {
+    "name": "Donnie Darko",
+    "rating": 8.0,
+    "year": 2001,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "Shutter Island",
+    "rating": 8.2,
+    "year": 2010,
+    "genre": "Thriller"
+  },
+  {
+    "name": "The Handmaiden",
+    "rating": 8.1,
+    "year": 2016,
+    "genre": "Drama/Mystery"
+  },
+  { "name": "Fight Club", "rating": 8.8, "year": 1999, "genre": "Drama" },
+  { "name": "The Prestige", "rating": 8.5, "year": 2006, "genre": "Drama" },
+  { "name": "Tumbbad", "rating": 8.2, "year": 2018, "genre": "Horror/Fantasy" },
+  {
+    "name": "The Butterfly Effect",
+    "rating": 7.6,
+    "year": 2004,
+    "genre": "Science Fiction"
+  },
+  { "name": "Identity", "rating": 7.3, "year": 2003, "genre": "Mystery" },
+  {
+    "name": "Perfect Blue",
+    "rating": 8.0,
+    "year": 1997,
+    "genre": "Animation/Mystery"
+  },
+  { "name": "Jacob's Ladder", "rating": 7.4, "year": 1990, "genre": "Horror" },
+  { "name": "The Machinist", "rating": 7.6, "year": 2004, "genre": "Thriller" },
+  {
+    "name": "Lucia",
+    "rating": 8.3,
+    "year": 2013,
+    "genre": "Psychological Thriller"
+  },
+  { "name": "Enemy", "rating": 6.9, "year": 2013, "genre": "Mystery" },
+  {
+    "name": "Open Your Eyes",
+    "rating": 7.7,
+    "year": 1997,
+    "genre": "Science Fiction"
+  },
+  { "name": "Parasite", "rating": 8.5, "year": 2019, "genre": "Thriller" },
+  {
+    "name": "Vanilla Sky",
+    "rating": 6.9,
+    "year": 2001,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "Dark City",
+    "rating": 7.6,
+    "year": 1998,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "404: Error Not Found",
+    "rating": 7.3,
+    "year": 2011,
+    "genre": "Thriller/Mystery"
+  },
+  {
+    "name": "The Thirteenth Floor",
+    "rating": 7.0,
+    "year": 1999,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "eXistenZ",
+    "rating": 6.8,
+    "year": 1999,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "Irreversible",
+    "rating": 7.3,
+    "year": 2002,
+    "genre": "Crime/Drama"
+  },
+  { "name": "Pi", "rating": 7.4, "year": 1998, "genre": "Mystery" },
+  { "name": "The Game", "rating": 7.7, "year": 1997, "genre": "Thriller" },
+  { "name": "Ugly", "rating": 8.0, "year": 2013, "genre": "Mystery/Thriller" },
+  { "name": "Black Swan", "rating": 8.0, "year": 2010, "genre": "Drama" },
+  {
+    "name": "Enter the Void",
+    "rating": 7.2,
+    "year": 2009,
+    "genre": "Drama/Fantasy"
+  },
+  {
+    "name": "Inception",
+    "rating": 8.8,
+    "year": 2010,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "Eternal Sunshine of the Spotless Mind",
+    "rating": 8.3,
+    "year": 2004,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "Drishyam",
+    "rating": 8.2,
+    "year": 2015,
+    "genre": "Thriller/Mystery"
+  },
+  {
+    "name": "Mr. Nobody",
+    "rating": 7.7,
+    "year": 2009,
+    "genre": "Science Fiction"
+  },
+  { "name": "The Others", "rating": 7.6, "year": 2001, "genre": "Horror" },
+  {
+    "name": "The Wailing",
+    "rating": 7.4,
+    "year": 2016,
+    "genre": "Horror/Mystery"
+  },
+  {
+    "name": "The Sixth Sense",
+    "rating": 8.2,
+    "year": 1999,
+    "genre": "Mystery"
+  },
+  {
+    "name": "The Endless",
+    "rating": 6.5,
+    "year": 2017,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "Kartik Calling Kartik",
+    "rating": 7.1,
+    "year": 2010,
+    "genre": "Psychological Thriller"
+  },
+  {
+    "name": "Annihilation",
+    "rating": 6.8,
+    "year": 2018,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "Under the Skin",
+    "rating": 6.3,
+    "year": 2013,
+    "genre": "Science Fiction"
+  },
+  { "name": "Mirage", "rating": 7.4, "year": 2018, "genre": "Mystery/Sci-Fi" },
+  {
+    "name": "Possessor",
+    "rating": 6.5,
+    "year": 2020,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "Infinity Pool",
+    "rating": 6.1,
+    "year": 2023,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "13B: Fear Has a New Address",
+    "rating": 7.3,
+    "year": 2009,
+    "genre": "Horror/Thriller"
+  },
+  { "name": "Videodrome", "rating": 7.2, "year": 1983, "genre": "Horror" },
+  { "name": "Session 9", "rating": 6.4, "year": 2001, "genre": "Horror" },
+  {
+    "name": "The Skin I Live In",
+    "rating": 7.7,
+    "year": 2011,
+    "genre": "Drama/Thriller"
+  },
+  { "name": "The Lighthouse", "rating": 7.4, "year": 2019, "genre": "Drama" },
+  {
+    "name": "Paprika",
+    "rating": 7.7,
+    "year": 2006,
+    "genre": "Animation/Sci-Fi"
+  },
+  {
+    "name": "Raman Raghav 2.0",
+    "rating": 7.3,
+    "year": 2016,
+    "genre": "Thriller/Crime"
+  },
+  {
+    "name": "A Scanner Darkly",
+    "rating": 7.1,
+    "year": 2006,
+    "genre": "Animation"
+  },
+  {
+    "name": "The Invisible Guest",
+    "rating": 8.0,
+    "year": 2016,
+    "genre": "Mystery/Thriller"
+  },
+  {
+    "name": "The Holy Mountain",
+    "rating": 7.8,
+    "year": 1973,
+    "genre": "Fantasy"
+  },
+  {
+    "name": "Table No. 21",
+    "rating": 7.1,
+    "year": 2013,
+    "genre": "Thriller/Drama"
+  },
+  {
+    "name": "Holy Motors",
+    "rating": 7.0,
+    "year": 2012,
+    "genre": "Drama/Fantasy"
+  },
+  {
+    "name": "Stalker",
+    "rating": 8.1,
+    "year": 1979,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "Solaris",
+    "rating": 8.0,
+    "year": 1972,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "Talaash: The Answer Lies Within",
+    "rating": 7.2,
+    "year": 2012,
+    "genre": "Mystery/Thriller"
+  },
+  {
+    "name": "Dogtooth",
+    "rating": 7.2,
+    "year": 2009,
+    "genre": "Drama/Thriller"
+  },
+  {
+    "name": "Funny Games",
+    "rating": 7.5,
+    "year": 1997,
+    "genre": "Crime/Drama"
+  },
+  {
+    "name": "Forgotten",
+    "rating": 7.4,
+    "year": 2017,
+    "genre": "Mystery/Thriller"
+  },
+  {
+    "name": "Ek Hasina Thi",
+    "rating": 7.5,
+    "year": 2004,
+    "genre": "Thriller/Crime"
+  },
+  { "name": "Cube", "rating": 7.2, "year": 1997, "genre": "Science Fiction" },
+  { "name": "Tenet", "rating": 7.3, "year": 2020, "genre": "Science Fiction" },
+  {
+    "name": "The Call",
+    "rating": 7.1,
+    "year": 2020,
+    "genre": "Thriller/Mystery"
+  },
+  { "name": "Aamir", "rating": 7.6, "year": 2008, "genre": "Thriller/Crime" },
+  {
+    "name": "Upstream Color",
+    "rating": 6.5,
+    "year": 2013,
+    "genre": "Science Fiction"
+  },
+  {
+    "name": "Eraserhead",
+    "rating": 7.3,
+    "year": 1977,
+    "genre": "Fantasy/Horror"
+  },
+  {
+    "name": "The Platform",
+    "rating": 7.0,
+    "year": 2019,
+    "genre": "Science Fiction/Thriller"
+  },
+  {
+    "name": "Manorama Six Feet Under",
+    "rating": 7.5,
+    "year": 2007,
+    "genre": "Mystery/Thriller"
+  },
+  {
+    "name": "Lost Highway",
+    "rating": 7.6,
+    "year": 1997,
+    "genre": "Mystery/Thriller"
+  },
+  {
+    "name": "Inland Empire",
+    "rating": 6.8,
+    "year": 2006,
+    "genre": "Mystery/Thriller"
+  },
+  {
+    "name": "Audition",
+    "rating": 7.1,
+    "year": 1999,
+    "genre": "Horror/Mystery"
+  },
+  {
+    "name": "Game Over",
+    "rating": 7.0,
+    "year": 2019,
+    "genre": "Thriller/Mystery"
+  },
+  {
+    "name": "Synecdoche, New York",
+    "rating": 7.5,
+    "year": 2008,
+    "genre": "Drama"
+  },
+  {
+    "name": "Adaptation",
+    "rating": 7.7,
+    "year": 2002,
+    "genre": "Comedy/Drama"
+  },
+  { "name": "Climax", "rating": 6.9, "year": 2018, "genre": "Drama/Horror" },
+  { "name": "Titane", "rating": 6.5, "year": 2021, "genre": "Drama/Sci-Fi" },
+  {
+    "name": "Being John Malkovich",
+    "rating": 7.7,
+    "year": 1999,
+    "genre": "Comedy/Drama"
+  },
+  {
+    "name": "Being Cyrus",
+    "rating": 7.0,
+    "year": 2005,
+    "genre": "Mystery/Comedy"
+  },
+  {
+    "name": "I'm Thinking of Ending Things",
+    "rating": 6.6,
+    "year": 2020,
+    "genre": "Drama/Mystery"
+  },
+  { "name": "Cure", "rating": 7.5, "year": 1997, "genre": "Crime/Horror" },
+  { "name": "Martyrs", "rating": 7.0, "year": 2008, "genre": "Horror" },
+  {
+    "name": "Time Lapse",
+    "rating": 6.5,
+    "year": 2014,
+    "genre": "Sci-Fi/Thriller"
+  },
+  {
+    "name": "A Wednesday",
+    "rating": 8.1,
+    "year": 2008,
+    "genre": "Thriller/Drama"
+  },
+  {
+    "name": "A Tale of Two Sisters",
+    "rating": 7.1,
+    "year": 2003,
+    "genre": "Horror/Mystery"
+  },
+  { "name": "Kairo", "rating": 6.5, "year": 2001, "genre": "Horror/Mystery" },
+  {
+    "name": "Fermat's Room",
+    "rating": 6.6,
+    "year": 2007,
+    "genre": "Mystery/Thriller"
+  },
+  {
+    "name": "The Double",
+    "rating": 6.5,
+    "year": 2013,
+    "genre": "Comedy/Drama"
+  },
+  { "name": "Badla", "rating": 7.7, "year": 2019, "genre": "Mystery/Thriller" },
+  {
+    "name": "Ex Machina",
+    "rating": 7.7,
+    "year": 2014,
+    "genre": "Science Fiction"
+  },
+  { "name": "Arrival", "rating": 7.9, "year": 2016, "genre": "Science Fiction" }
 ]

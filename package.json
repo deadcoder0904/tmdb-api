@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "bun --hot src/index.ts",
     "start": "NODE_ENV=production bun src/index.ts",
+    "test": "bun test",
+    "test:live": "RUN_LIVE_TMDB_TESTS=1 bun test src/server/tmdb.live.test.ts",
     "build": "bun run build.ts",
     "lint": "oxlint .",
     "format": "oxfmt .",
