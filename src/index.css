@@ -1,0 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    @apply bg-[#050506] text-zinc-100;
+    font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  }
+
+  body {
+    @apply min-h-screen m-0;
+    background: radial-gradient(circle at top, rgba(64, 18, 18, 0.35), transparent 45%),
+      radial-gradient(circle at 20% 30%, rgba(93, 37, 17, 0.25), transparent 40%),
+      #050506;
+  }
+
+  h1,
+  h2,
+  h3,
+  .title-font {
+    font-family: "Bebas Neue", "Space Grotesk", sans-serif;
+    letter-spacing: 0.04em;
+  }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 82, 82, 0.08), transparent 60%),
+    linear-gradient(240deg, rgba(255, 177, 66, 0.06), transparent 55%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
