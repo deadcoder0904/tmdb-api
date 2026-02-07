@@ -9,6 +9,8 @@
     "build": "bun run build.ts",
     "lint": "oxlint .",
     "format": "oxfmt .",
+    "tailwind:canonical": "bunx @tailwindcss/upgrade",
+    "fix": "bun run format && bun run tailwind:canonical",
     "typecheck": "tsc --noEmit",
     "type": "sh -c 'bun run typecheck'"
   },
