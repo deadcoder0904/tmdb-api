@@ -10,9 +10,9 @@
 
   body {
     @apply min-h-screen m-0;
-    background: radial-gradient(circle at top, rgba(64, 18, 18, 0.35), transparent 45%),
-      radial-gradient(circle at 20% 30%, rgba(93, 37, 17, 0.25), transparent 40%),
-      #050506;
+    background:
+      radial-gradient(circle at top, rgba(64, 18, 18, 0.35), transparent 45%),
+      radial-gradient(circle at 20% 30%, rgba(93, 37, 17, 0.25), transparent 40%), #050506;
   }
 
   h1,
@@ -28,7 +28,8 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: linear-gradient(120deg, rgba(255, 82, 82, 0.08), transparent 60%),
+  background:
+    linear-gradient(120deg, rgba(255, 82, 82, 0.08), transparent 60%),
     linear-gradient(240deg, rgba(255, 177, 66, 0.06), transparent 55%);
   pointer-events: none;
   z-index: -1;
